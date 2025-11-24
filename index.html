@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Ibrahima Diop - Receveur Dakar Dem-Dik</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: #00A86B;
+            transform: rotate(45deg);
+            opacity: 0.3;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: #5A7D8C;
+            transform: rotate(45deg);
+            opacity: 0.3;
+        }
+
+        .header h1 {
+            color: #2C3E50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .poste {
+            background: #00A86B;
+            color: white;
+            padding: 15px 30px;
+            display: inline-block;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .entreprise {
+            color: #5A7D8C;
+            font-size: 1.1em;
+            margin-top: 10px;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            padding: 30px 40px;
+            border-bottom: 3px solid #FFD700;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            color: #00A86B;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #FFD700;
+            display: inline-block;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #00A86B;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #5A7D8C;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            color: #2C3E50;
+        }
+
+        .profil-text {
+            line-height: 1.8;
+            color: #2C3E50;
+            text-align: justify;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #FFD700;
+        }
+
+        .experience-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 5px solid #5A7D8C;
+        }
+
+        .experience-title {
+            font-size: 1.3em;
+            color: #00A86B;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .experience-periode {
+            color: #5A7D8C;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .experience-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .experience-item li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #2C3E50;
+        }
+
+        .experience-item li::before {
+            content: '\25B6';
+            position: absolute;
+            left: 0;
+            color: #FFD700;
+        }
+
+        .competences-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .competence-card {
+            background: linear-gradient(135deg, #00A86B 0%, #008B5A 100%);
+            padding: 20px;
+            border-radius: 8px;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .competence-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .competence-desc {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .qualites-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .qualite-item {
+            background: #FFD700;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            color: #2C3E50;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .documents {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #00A86B;
+            margin-top: 15px;
+        }
+
+        .documents h3 {
+            color: #00A86B;
+            margin-bottom: 10px;
+        }
+
+        .documents ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .documents li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #2C3E50;
+        }
+
+        .documents li::before {
+            content: '\2713';
+            position: absolute;
+            left: 0;
+            color: #00A86B;
+            font-weight: bold;
+        }
+
+        .motivation {
+            background: linear-gradient(135deg, #5A7D8C 0%, #4A6D7C 100%);
+            color: white;
+            padding: 30px;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .motivation h2 {
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+
+        .motivation p {
+            margin-top: 15px;
+        }
+
+        .motivation p:first-of-type {
+            margin-top: 0;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .info-grid,
+            .competences-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .qualites-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>IBRAHIMA DIOP</h1>
+            <div class="poste">RECEVEUR DE BUS</div>
+            <div class="entreprise">Dakar Dem-Dik</div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">INFORMATIONS PERSONNELLES</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Nom complet</div>
+                    <div class="info-value">Ibrahima DIOP</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Date de naissance</div>
+                    <div class="info-value">2 Avril 1998 à Dakar</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Téléphone 1</div>
+                    <div class="info-value">+221 78 191 61 18</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Téléphone 2</div>
+                    <div class="info-value">+221 71 020 63 28</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Adresse</div>
+                    <div class="info-value">Rufisque, Dakar, Sénégal</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Âge</div>
+                    <div class="info-value">26 ans</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">PROFIL PROFESSIONNEL</h2>
+            <p class="profil-text">
+                Professionnel dynamique et expérimenté avec plus de 10 ans d'expertise dans le secteur 
+                de la construction en tant que maçon qualifié. Fort d'une solide expérience en relation 
+                client, gestion d'équipe et coordination de projets, je souhaite mettre mes compétences 
+                au service de Dakar Dem-Dik en tant que receveur de bus. Reconnu pour mon sens du contact 
+                humain, ma rigueur professionnelle et ma capacité à gérer efficacement les situations 
+                avec courtoisie et professionnalisme. Titulaire d'un certificat de travail attestant de 
+                mon sérieux et de mes compétences.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">EXPÉRIENCE PROFESSIONNELLE</h2>
+            <div class="experience-item">
+                <div class="experience-title">Maçon Professionnel & Chef de Chantier</div>
+                <div class="experience-periode">2014 - Présent (10+ ans) | Rufisque, Dakar</div>
+                <ul>
+                    <li>Gestion et supervision de nombreux projets de construction résidentielle et commerciale</li>
+                    <li>Direction et coordination d'équipes de 5 à 15 personnes sur différents chantiers</li>
+                    <li>Relation client quotidienne : accueil, conseil technique, suivi des besoins et garantie de satisfaction</li>
+                    <li>Gestion des plannings de travaux, coordination des équipes et respect strict des délais</li>
+                    <li>Encaissement des paiements et gestion financière rigoureuse des projets</li>
+                    <li>Résolution de problèmes complexes et gestion des imprévus avec professionnalisme</li>
+                    <li>Négociation avec les clients et fournisseurs pour optimiser les coûts</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Agent Commercial & Marketing Digital – SunHom Technologie</div>
+                <div class="experience-periode">2023 - Présent | Dakar, Sénégal</div>
+                <ul>
+                    <li>Distribution et promotion des produits technologiques de l’entreprise auprès des clients particuliers et professionnels</li>
+                    <li>Gestion du portefeuille clients : prospection, présentation des produits et suivi commercial</li>
+                    <li>Mise en place de stratégies de marketing digital pour augmenter la visibilité de l’entreprise</li>
+                    <li>Création de contenus digitaux (réseaux sociaux, affiches, publications promotionnelles)</li>
+                    <li>Développement et gestion des campagnes publicitaires en ligne</li>
+                    <li>Analyse du marché et proposition d’actions commerciales pour améliorer les ventes</li>
+                    <li>Gestion de la relation client et fidélisation grâce à un service personnalisé</li>
+                    <li>Participation à la distribution physique des produits et suivi logistique</li>
+                </ul>
+            </div>
+
+
+            <div class="documents">
+                <h3>Documents disponibles :</h3>
+                <ul>
+                    <li>Certificat de travail attestant de l'expérience et des compétences</li>
+                    <li>Références clients disponibles sur demande</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">COMPÉTENCES CLÉS POUR LE POSTE</h2>
+            <div class="competences-grid">
+                <div class="competence-card">
+                    <div class="competence-title">✓ Excellence Relationnelle</div>
+                    <div class="competence-desc">Accueil chaleureux, écoute active, service client de qualité</div>
+                </div>
+                <div class="competence-card">
+                    <div class="competence-title">✓ Gestion de la Clientèle</div>
+                    <div class="competence-desc">Assistance aux passagers, gestion des conflits, diplomatie</div>
+                </div>
+                <div class="competence-card">
+                    <div class="competence-title">✓ Rigueur & Organisation</div>
+                    <div class="competence-desc">Gestion des encaissements, respect des procédures, fiabilité</div>
+                </div>
+                <div class="competence-card">
+                    <div class="competence-title">✓ Leadership & Management</div>
+                    <div class="competence-desc">Direction d'équipe, coordination, sens des responsabilités</div>
+                </div>
+                <div class="competence-card">
+                    <div class="competence-title">✓ Ponctualité & Discipline</div>
+                    <div class="competence-desc">Respect strict des horaires et des engagements</div>
+                </div>
+                <div class="competence-card">
+                    <div class="competence-title">✓ Adaptabilité</div>
+                    <div class="competence-desc">Flexibilité, gestion du stress, polyvalence</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">FORMATION</h2>
+            <div class="experience-item">
+                <div class="experience-title">Études Primaires</div>
+                <div class="experience-periode">Dakar, Sénégal</div>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Formation Professionnelle en Maçonnerie</div>
+                <div class="experience-periode">Plus de 10 ans d'expérience pratique et de perfectionnement continu</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">QUALITÉS PERSONNELLES</h2>
+            <div class="qualites-grid">
+                <div class="qualite-item">Honnêteté</div>
+                <div class="qualite-item">Courtoisie</div>
+                <div class="qualite-item">Sens du service</div>
+                <div class="qualite-item">Patience</div>
+                <div class="qualite-item">Fiabilité</div>
+                <div class="qualite-item">Dynamisme</div>
+                <div class="qualite-item">Intégrité</div>
+                <div class="qualite-item">Respect</div>
+                <div class="qualite-item">Engagement</div>
+            </div>
+        </div>
+
+        <div class="motivation">
+            <h2>LETTRE DE MOTIVATION</h2>
+            <p>
+                Après plus de 10 années enrichissantes dans le secteur de la construction où j'ai 
+                développé de solides compétences en relation client et en management d'équipe, je 
+                souhaite aujourd'hui apporter mon expérience au service du transport public dakarois 
+                en intégrant Dakar Dem-Dik en tant que receveur de bus.
+            </p>
+            <p>
+                Mon parcours professionnel m'a appris l'importance capitale du contact humain, de la 
+                rigueur dans l'exécution des tâches et de la satisfaction du client. Ces valeurs que 
+                j'ai cultivées sur les chantiers sont directement transposables au métier de receveur : 
+                accueil des passagers, gestion des encaissements, respect des horaires et capacité à 
+                gérer les situations délicates avec professionnalisme.
+            </p>
+            <p>
+                Je suis particulièrement motivé à rejoindre Dakar Dem-Dik pour contribuer activement 
+                à améliorer l'expérience quotidienne des usagers et participer au développement du 
+                transport en commun dans notre capitale. Mon certificat de travail témoigne de mon 
+                sérieux et de mon engagement professionnel.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
